@@ -1,0 +1,20 @@
+{
+  "name": "qa-auto-test",
+  "version": "1.0.0",
+  "description": "QA automation: Playwright + TypeScript, spec-driven UI (SauceDemo) and API (Restful Booker) tests",
+  "scripts": {
+    "test": "playwright test --pass-with-no-tests",
+    "test:ui": "playwright test --project=ui --pass-with-no-tests",
+    "test:api": "playwright test --project=api --pass-with-no-tests",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
