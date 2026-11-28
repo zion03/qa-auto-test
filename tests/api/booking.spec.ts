@@ -1,6 +1,6 @@
 import { test, expect } from '../../fixtures';
 import { apiAdmin } from '../../test-data/api';
-import { newBooking, updatedBooking } from '../../test-data/bookings';
+import { invalidBooking, newBooking, nonExistentBookingId, updatedBooking } from '../../test-data/bookings';
 
 // Spec: specs/api/booking.md
 test.describe('Booking lifecycle', () => {
@@ -59,5 +59,32 @@ test.describe('Booking lifecycle', () => {
       const response = await request.get(`/booking/${bookingId}`);
       expect(response.status()).toBe(404);
     });
+  });
+
+  test('AC-BOOKING-02: update without a token is forbidden', async ({ request }) => {
+    const created = await request.post('/booking', { data: newBooking });
+    expect(created.status()).toBe(200);
+    const { bookingid } = await created.json();
+
+    const response = await request.put(`/booking/${bookingid}`, { data: updatedBooking });
+    expect(response.status()).toBe(403);
+
+    const after = await request.get(`/booking/${bookingid}`);
+    expect(after.status()).toBe(200);
+    expect(await after.json()).toEqual(newBooking);
+  });
+
+  test('AC-BOOKING-03: create with missing required fields is rejected', async ({ request }) => {
+    const response = await request.post('/booking', { data: invalidBooking });
+
+    expect(response.status()).toBe(400);
+    const text = await response.text();
+    expect(text).not.toContain('bookingid');
+  });
+
+  test('AC-BOOKING-04: reading a non-existent booking returns 404', async ({ request }) => {
+    const response = await request.get(`/booking/${nonExistentBookingId}`);
+
+    expect(response.status()).toBe(404);
   });
 });
