@@ -72,7 +72,7 @@ GitHub Actions ([`.github/workflows/playwright.yml`](.github/workflows/playwrigh
 | [UI: Cart](specs/ui/cart.md) | AC-CART-01..02 | — | — | spec ready |
 | [UI: Checkout](specs/ui/checkout.md) | AC-CHECKOUT-01..02 | 02 | — | spec ready |
 | [API: Auth](specs/api/auth.md) | AC-AUTH-01..02 | 02 | — | spec ready |
-| [API: Booking](specs/api/booking.md) | AC-BOOKING-01..04 | 02, 03, 04 | — | spec ready |
+| [API: Booking](specs/api/booking.md) | AC-BOOKING-01..04 | 02, 03, 04 | [booking.spec.ts](tests/api/booking.spec.ts): 01 | 1/4 automated |
 
 Totals: UI 10 ACs (7 main + 3 negative), API 6 ACs (2 positive including the full lifecycle flow + 4 negative).
 

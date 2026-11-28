@@ -7,6 +7,7 @@ Log of work done with an AI assistant: what was asked, what was produced, what w
 | 1 | 2026-11-28 | Project scaffold: Playwright + TS, config (ui/api), folder structure, CLAUDE.md, README, CI | Claude (Claude Code) | Scaffold created; `npm install` and `npm test` pass (0 tests) | — |
 | 2 | 2026-11-28 | Specs for UI (login, catalog, sorting, cart, checkout) and API (auth, booking lifecycle) | Claude (Claude Code) | 7 spec files, 16 ACs with exact expected texts / status codes | — |
 | 3 | 2026-11-28 | First UI test from spec: AC-LOGIN-01 | Claude (Claude Code) | `LoginPage` / `InventoryPage` POM, fixtures, `tests/ui/login.spec.ts`; result of the CI run below | — |
+| 4 | 2026-11-28 | First API test from spec: AC-BOOKING-01 (full booking lifecycle) | Claude (Claude Code) | `tests/api/booking.spec.ts`, test data in `test-data/api.ts` and `test-data/bookings.ts` | — |
 
 ## Session details
 
@@ -52,5 +53,19 @@ Log of work done with an AI assistant: what was asked, what was produced, what w
 **Verification:** `npm run typecheck`, `npx playwright test --list` locally; the test itself was run in GitHub Actions (the sandbox cannot reach saucedemo.com).
 
 **AI mistakes caught:** the first draft built the URL regex from a string with manual escaping (`new RegExp(path.replace('.', '\\.'))`), which is hard to read and escapes only the first dot; replaced with a literal regex `/\/inventory\.html$/`.
+
+**Manual fixes:** —
+
+### 4. First API test: AC-BOOKING-01 (2026-11-28)
+
+**Prompt (summary):** add one API test to see how the API part works.
+
+**Done:**
+- `test-data/api.ts` (admin credentials, env-overridable) and `test-data/bookings.ts` (`newBooking`, `updatedBooking`, typed `Booking`)
+- `tests/api/booking.spec.ts`: one test, `AC-BOOKING-01`, with one `test.step` per step of the AC (auth, create, read, update, read updated, delete with expected `201`, verify `404`); bodies are compared with deep equality
+
+**Verification:** `npm run typecheck`, `npx playwright test --list` locally; the test itself was run in GitHub Actions.
+
+**AI mistakes caught:** the first draft also added an `authToken` fixture that this test did not use (auth is step 1 of the AC itself); removed as dead code, to be added with AC-BOOKING-02, which needs a token as a precondition.
 
 **Manual fixes:** —
