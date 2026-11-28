@@ -28,6 +28,7 @@ This repository is a spec-driven Playwright + TypeScript test suite.
   2. Keep the correct assertion and mark the test with `test.fail()` plus a comment referencing the bug ID.
   3. Add the bug to the spec's "Known bugs" table.
 - Tests must be independent and runnable in parallel; no ordering dependencies.
+- **No unused helpers.** Do not add fixtures, page objects, methods or test data that no test uses yet; add them together with the first test that needs them.
 
 ## Commands
 

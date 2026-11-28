@@ -58,6 +58,13 @@ Base URLs can be overridden with the `UI_BASE_URL` and `API_BASE_URL` environmen
 3. **Run and triage.** If a test fails because of application behaviour, that is a bug: it is documented in the "Bugs found" section and the test is marked with `test.fail()` referencing the bug. Weakening assertions to make a test pass is not allowed.
 4. **Log.** Every AI session is recorded in `AI_WORKLOG.md`.
 
+## Working with AI
+
+Tests were written together with an AI agent (Claude Code):
+
+- [`CLAUDE.md`](CLAUDE.md): rules the agent follows (spec-driven, one test per AC, data-test locators, POM, never weaken assertions, bugs via `test.fail()`).
+- [`AI_WORKLOG.md`](AI_WORKLOG.md): key prompts, sessions, and the places where the agent made mistakes and how they were caught.
+
 ## CI
 
 GitHub Actions ([`.github/workflows/playwright.yml`](.github/workflows/playwright.yml)) runs on every push and pull request: installs dependencies, type-checks, runs the tests. The HTML report is always uploaded as the `playwright-report` artifact, even when tests fail. Failed tests are retried twice in CI.
@@ -75,6 +82,34 @@ GitHub Actions ([`.github/workflows/playwright.yml`](.github/workflows/playwrigh
 | [API: Booking](specs/api/booking.md) | AC-BOOKING-01..04 | 02, 03, 04 | [booking.spec.ts](tests/api/booking.spec.ts) | 3/4 passing, 1 known bug (BUG-001) |
 
 Totals: 16 ACs, 16 tests (one per AC). UI 10 (7 main + 3 negative), API 6 (2 positive including the full lifecycle flow + 4 negative). 15 pass, 1 is an expected failure for a known bug.
+
+## Not covered (deliberately)
+
+The scope follows the assignment (5-7 main UI scenarios plus 2-3 negative, the API booking flow plus 2-3 negative) with one test per AC. Everything below was left out on purpose to stay within the time box; most items reuse an already tested mechanism and would be cheap to add.
+
+**UI**
+
+| Area | Not covered | Why |
+|------|-------------|-----|
+| Login | Other demo users (`problem_user`, `performance_glitch_user`, `error_user`, `visual_user`) | Each exposes a different deliberate defect; worth a separate spec |
+| Login | Empty username / password validation, logout | Same error mechanism as AC-LOGIN-02/03; logout not required by the task |
+| Catalog | Product detail page, images | Not part of the main scenarios |
+| Sorting | `az` (default) and `hilo` | Same mechanism as AC-SORT-01/02; easy to add as data-driven cases |
+| Sorting | Sort persistence after navigation | Not part of the main scenarios |
+| Cart | Cart persistence across logout / login | Not part of the main scenarios |
+| Checkout | First / last name required messages, Cancel buttons | Same mechanism as AC-CHECKOUT-02 |
+| Checkout | Totals with several products | AC-CHECKOUT-01 already checks item total, 8% tax and total |
+| Checkout | Checkout with an empty cart | The app appears to allow it; a bug candidate that needs its own spec |
+| Non-functional | Browsers other than Chromium, visual regression, accessibility, performance | Outside the assignment |
+
+**API**
+
+| Area | Not covered | Why |
+|------|-------------|-----|
+| Booking | `PATCH` (partial update), `GET /booking` list and filters | Not part of the required flow |
+| Auth | `Authorization: Basic` as alternative to the token, token expiry | Not part of the required flow |
+| Auth | Status code for invalid credentials (`200` instead of `401`) | Not in an AC; recorded under "Observations" |
+| Validation | Date validation (checkout before checkin), field types | Possible follow-up negative cases |
 
 ## Bugs found
 
