@@ -1,10 +1,23 @@
 import { test as base, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
 
 /**
- * Shared fixtures. Extend here (page objects, API clients, auth helpers)
- * and import `test` / `expect` from this file in specs instead of '@playwright/test'.
+ * Shared fixtures. Import `test` / `expect` from this file in specs
+ * instead of '@playwright/test'.
  */
-type Fixtures = Record<string, never>;
+type Fixtures = {
+  loginPage: LoginPage;
+  inventoryPage: InventoryPage;
+};
 
-export const test = base.extend<Fixtures>({});
+export const test = base.extend<Fixtures>({
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+  inventoryPage: async ({ page }, use) => {
+    await use(new InventoryPage(page));
+  },
+});
+
 export { expect };

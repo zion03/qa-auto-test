@@ -66,7 +66,7 @@ GitHub Actions ([`.github/workflows/playwright.yml`](.github/workflows/playwrigh
 
 | Specification | ACs | Negative / edge | Tests | Status |
 |---------------|-----|-----------------|-------|--------|
-| [UI: Login](specs/ui/login.md) | AC-LOGIN-01..03 | 02, 03 | — | spec ready |
+| [UI: Login](specs/ui/login.md) | AC-LOGIN-01..03 | 02, 03 | [login.spec.ts](tests/ui/login.spec.ts): 01 | 1/3 automated |
 | [UI: Catalog](specs/ui/catalog.md) | AC-CATALOG-01 | — | — | spec ready |
 | [UI: Sorting](specs/ui/sorting.md) | AC-SORT-01..02 | — | — | spec ready |
 | [UI: Cart](specs/ui/cart.md) | AC-CART-01..02 | — | — | spec ready |

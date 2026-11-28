@@ -6,6 +6,7 @@ Log of work done with an AI assistant: what was asked, what was produced, what w
 |---|------|------|--------------|--------|----------------------|
 | 1 | 2026-11-28 | Project scaffold: Playwright + TS, config (ui/api), folder structure, CLAUDE.md, README, CI | Claude (Claude Code) | Scaffold created; `npm install` and `npm test` pass (0 tests) | — |
 | 2 | 2026-11-28 | Specs for UI (login, catalog, sorting, cart, checkout) and API (auth, booking lifecycle) | Claude (Claude Code) | 7 spec files, 16 ACs with exact expected texts / status codes | — |
+| 3 | 2026-11-28 | First UI test from spec: AC-LOGIN-01 | Claude (Claude Code) | `LoginPage` / `InventoryPage` POM, fixtures, `tests/ui/login.spec.ts`; result of the CI run below | — |
 
 ## Session details
 
@@ -36,5 +37,20 @@ Log of work done with an AI assistant: what was asked, what was produced, what w
 - known API quirks recorded: `DELETE` returns `201` (documented), invalid credentials return `200`, invalid booking payload returns `500`; the last two are noted as bug candidates without weakening the ACs
 
 **Verification:** expected texts and codes come from the public behaviour of both apps; the sandbox could not reach the targets, so they are verified on the first CI run of the generated tests.
+
+**Manual fixes:** —
+
+### 3. First UI test: AC-LOGIN-01 (2026-11-28)
+
+**Prompt (summary):** generate the first real UI test from the specs.
+
+**Done:**
+- `pages/LoginPage.ts`, `pages/InventoryPage.ts` (data-test locators)
+- `loginPage` and `inventoryPage` fixtures in `fixtures/index.ts`
+- `tests/ui/login.spec.ts` with one test, `AC-LOGIN-01`, asserting exactly what the AC states: URL `/inventory.html`, title `Products`, no error message
+
+**Verification:** `npm run typecheck`, `npx playwright test --list` locally; the test itself was run in GitHub Actions (the sandbox cannot reach saucedemo.com).
+
+**AI mistakes caught:** the first draft built the URL regex from a string with manual escaping (`new RegExp(path.replace('.', '\\.'))`), which is hard to read and escapes only the first dot; replaced with a literal regex `/\/inventory\.html$/`.
 
 **Manual fixes:** —
