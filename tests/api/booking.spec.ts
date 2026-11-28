@@ -75,6 +75,9 @@ test.describe('Booking lifecycle', () => {
   });
 
   test('AC-BOOKING-03: create with missing required fields is rejected', async ({ request }) => {
+    // Known bug BUG-001: the API returns 500 Internal Server Error instead of 400 for an invalid payload.
+    // The assertion stays correct; remove test.fail() once the bug is fixed.
+    test.fail();
     const response = await request.post('/booking', { data: invalidBooking });
 
     expect(response.status()).toBe(400);

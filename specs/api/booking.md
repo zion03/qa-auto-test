@@ -82,7 +82,7 @@ One test with `test.step` per step:
 ## Notes
 
 - **Quirk, not a bug:** `DELETE` returns `201 Created`. This is what the API documentation states, so AC-BOOKING-01 asserts `201`.
-- **Bug candidate for AC-BOOKING-03:** the API is known to answer an invalid payload with `500 Internal Server Error`. If confirmed, keep the `400` assertion, mark the test `test.fail()` and file the bug (see CLAUDE.md).
+- **AC-BOOKING-03:** confirmed in CI: the API answers an invalid payload with `500 Internal Server Error`. Filed as BUG-001; the `400` assertion is kept and the test is marked `test.fail()`.
 
 ## Out of scope
 
@@ -93,4 +93,4 @@ One test with `test.step` per step:
 
 | AC | Bug | Status |
 |----|-----|--------|
-| _none yet_ | | |
+| AC-BOOKING-03 | BUG-001: `POST /booking` with missing required fields returns `500` instead of `400` | Open; test marked `test.fail()` |
