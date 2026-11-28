@@ -25,3 +25,6 @@ export const updatedBooking: Booking = {
 };
 
 export const nonExistentBookingId = 999999999;
+
+/** newBooking without the required `firstname` and `totalprice`. */
+export const invalidBooking: Omit<Booking, 'firstname' | 'totalprice'> = (({ firstname, totalprice, ...rest }) => rest)(newBooking);

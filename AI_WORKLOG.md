@@ -8,6 +8,7 @@ Log of work done with an AI assistant: what was asked, what was produced, what w
 | 2 | 2026-11-28 | Specs for UI (login, catalog, sorting, cart, checkout) and API (auth, booking lifecycle) | Claude (Claude Code) | 7 spec files, 16 ACs with exact expected texts / status codes | — |
 | 3 | 2026-11-28 | First UI test from spec: AC-LOGIN-01 | Claude (Claude Code) | `LoginPage` / `InventoryPage` POM, fixtures, `tests/ui/login.spec.ts`; result of the CI run below | — |
 | 4 | 2026-11-28 | First API test from spec: AC-BOOKING-01 (full booking lifecycle) | Claude (Claude Code) | `tests/api/booking.spec.ts`, test data in `test-data/api.ts` and `test-data/bookings.ts` | — |
+| 5 | 2026-11-28 | Remaining tests for all ACs in all specs | Claude (Claude Code) | 14 new tests (16 total); 15 pass, 1 real app bug found (BUG-001) and marked `test.fail()` | — |
 
 ## Session details
 
@@ -67,5 +68,21 @@ Log of work done with an AI assistant: what was asked, what was produced, what w
 **Verification:** `npm run typecheck`, `npx playwright test --list` locally; the test itself was run in GitHub Actions.
 
 **AI mistakes caught:** the first draft also added an `authToken` fixture that this test did not use (auth is step 1 of the AC itself); removed as dead code, to be added with AC-BOOKING-02, which needs a token as a precondition.
+
+**Manual fixes:** —
+
+### 5. Remaining tests for all specs (2026-11-28)
+
+**Prompt (summary):** write all missing tests from the specs.
+
+**Done:**
+- POM: header elements (`title`, cart badge/link) moved to `BasePage`; `InventoryPage` extended (cards, sorting, add/remove); new `CartPage`, `CheckoutPage`
+- fixture `loggedIn` (logs in as `standard_user`, returns `InventoryPage`), plus `cartPage`, `checkoutPage`
+- test data: `test-data/products.ts`, `test-data/checkout.ts`, `users.lockedOut`, `invalidBooking`
+- tests: LOGIN-02..03, CATALOG-01, SORT-01..02, CART-01..02, CHECKOUT-01..02, AUTH-01..02, BOOKING-02..04
+
+**Verification:** tests were first pushed to a branch (`tests/all-specs`) so `main` stayed green during triage. First CI run: 15 passed, 1 failed: AC-BOOKING-03 expected `400`, got `500` on all three attempts. That is application behaviour that contradicts the AC, so it was filed as BUG-001 in the README and the test was marked `test.fail()` with the `400` assertion unchanged. Second CI run: all green (15 passed, 1 expected failure).
+
+**AI mistakes caught:** the `authToken` fixture was re-added for future use but no test needed it (AC-BOOKING-02 checks the request *without* a token); removed again as dead code.
 
 **Manual fixes:** —
