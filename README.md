@@ -64,11 +64,17 @@ GitHub Actions ([`.github/workflows/playwright.yml`](.github/workflows/playwrigh
 
 ## Coverage
 
-_Filled in as specifications are added._
+| Specification | ACs | Negative / edge | Tests | Status |
+|---------------|-----|-----------------|-------|--------|
+| [UI: Login](specs/ui/login.md) | AC-LOGIN-01..03 | 02, 03 | — | spec ready |
+| [UI: Catalog](specs/ui/catalog.md) | AC-CATALOG-01 | — | — | spec ready |
+| [UI: Sorting](specs/ui/sorting.md) | AC-SORT-01..02 | — | — | spec ready |
+| [UI: Cart](specs/ui/cart.md) | AC-CART-01..02 | — | — | spec ready |
+| [UI: Checkout](specs/ui/checkout.md) | AC-CHECKOUT-01..02 | 02 | — | spec ready |
+| [API: Auth](specs/api/auth.md) | AC-AUTH-01..02 | 02 | — | spec ready |
+| [API: Booking](specs/api/booking.md) | AC-BOOKING-01..04 | 02, 03, 04 | — | spec ready |
 
-| Specification | ACs | Tests | Status |
-|---------------|-----|-------|--------|
-| — | — | — | — |
+Totals: UI 10 ACs (7 main + 3 negative), API 6 ACs (2 positive including the full lifecycle flow + 4 negative).
 
 ## Bugs found
 
